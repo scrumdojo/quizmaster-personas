@@ -1,0 +1,151 @@
+# Quizmaster Domain Language
+
+## Roles
+
+A **Quiz maker** is an author. They create and edit [workspaces](#workspace),
+[questions](#question), and [quizzes](#quiz), and review statistics across
+past [attempts](#taking-a-quiz-attempt) to see which questions were answered
+well and which need to be improved.
+
+A **Quiz taker** is a learner. They open a quiz, work through it, and see their
+score. Takers do not author content.
+
+## Workspace
+
+A **Workspace** is the top-level container — every [question](#question) and
+every [quiz](#quiz) belongs to exactly one workspace. Workspaces have a title
+and exist to group related material, for example one workspace per training
+course.
+
+## Question
+
+A **Question** tests a learner's knowledge of a single topic. Every question
+belongs to a [workspace](#workspace).
+
+Questions come in three **types**:
+
+- **Single-choice** — exactly one of the listed answers is correct.
+- **Multiple-choice** — at least two answers are correct; possibly all of them.
+- **Numerical** — the learner enters a number; the question stores one expected
+  value and an optional **tolerance** so close-enough answers count as correct.
+
+A multiple-choice question marked as **easy** displays the actual number of
+correct answers to the [quiz taker](#roles).
+
+Each question carries the prompt text, optional **image**, and the list of **answers**, which of those
+answers are **correct**, and two kinds of feedback:
+
+- A per-answer **explanation** shown next to each answer when the learner sees
+  results.
+- A single **question explanation** shown below the answers, used for context
+  that applies to the question as a whole.
+
+[Quiz maker](#roles) can organize questions in their workspace using optional
+**tags**.
+
+## Quiz
+
+A **Quiz** is a curated set of [questions](#question) from one
+[workspace](#workspace), configured for [takers](#roles) to work through. It
+carries a title, an optional description, a question list, and optional
+**cohorts** used to group takers under the same quiz.
+
+Two settings shape *how* takers experience the quiz:
+
+- **Mode** is either **Exam** or **Learning**.
+  - In **Exam mode**, submitting an answer immediately moves to the next
+    question. The taker sees no feedback or explanations until the whole quiz
+    is finished, and the final score and feedback appear once at the end.
+  - In **Learning mode**, feedback and explanations appear after each answer,
+    and the taker advances manually. Learning quizzes can be retaken.
+
+- **Difficulty** is **easy**, **hard**, or **keep**. *Easy* and *hard* override
+  each question's own easy mark at quiz time so the taker sees a uniformly
+  easier or harder variant; *keep* respects whatever each question itself
+  declares.
+
+Three settings shape *which* questions appear and *when*:
+
+- **Pass score** is the percentage of questions a taker must answer correctly
+  to pass.
+- **Time limit** is the maximum time allowed to complete the quiz. When time
+  runs out the quiz is auto-submitted and scored.
+- **Random question count** limits the quiz to N randomly drawn questions from
+  the question list. Unset means use all questions.
+
+A quiz can also be **scheduled** with start and end times that bound when it is
+available to takers.
+
+## Taking a quiz: Attempt
+
+An **Attempt** records one [taker](#roles)'s run through a [quiz](#quiz). It
+captures which quiz and which questions were drawn (important under random
+selection, because two attempts on the same quiz can see different question
+subsets), an optional selected cohort from that quiz, when it started, and when
+it finished or timed out.
+
+The score is broken down three ways: fully **correct** answers, **partially
+correct** answers (a multiple-choice question where the learner picked some
+but not all correct options), and **incorrect** answers.
+
+An attempt has a status: **in-progress**, **finished**, **timeout** (timed out
+but evaluated), or **abandoned** (timed out without evaluation).
+
+An attempt can be flagged as a **dry run**: an author preview of their own
+quiz. Dry-run attempts bypass the quiz's availability window and are excluded
+from quiz statistics. Otherwise they behave identically to a regular attempt
+(same per-question submission, evaluation, and timeout pipeline).
+
+While taking a quiz, two affordances support navigation:
+
+- **Skip** leaves the current question unanswered and moves on. Skipped
+  questions can be revisited.
+- **Bookmark** marks a question to return to later, useful when the taker
+  wants to come back after seeing later questions.
+
+## AI assistance: Robin AI
+
+[Quiz makers](#roles) can ask **Robin AI** to draft a [question](#question)
+from a short prompt. Robin only drafts; the maker reviews and saves. Robin will
+refuse a draft that is too similar to an existing question in the same
+workspace, prompting the maker to refine the prompt instead.
+
+---
+
+## Alphabetical index
+
+| Term | See |
+| --- | --- |
+| Abandoned | [Attempt](#taking-a-quiz-attempt) |
+| Answer | [Question](#question) |
+| Attempt | [Attempt](#taking-a-quiz-attempt) |
+| Bookmark | [Attempt](#taking-a-quiz-attempt) |
+| Correct answer | [Question](#question) |
+| Difficulty | [Quiz](#quiz) |
+| Easy | [Question](#question), [Quiz](#quiz) |
+| Exam mode | [Quiz](#quiz) |
+| Explanation | [Question](#question) |
+| Finished | [Attempt](#taking-a-quiz-attempt) |
+| Image | [Question](#question) |
+| In-progress | [Attempt](#taking-a-quiz-attempt) |
+| Learning mode | [Quiz](#quiz) |
+| Multiple-choice | [Question](#question) |
+| Numerical | [Question](#question) |
+| Partially correct | [Attempt](#taking-a-quiz-attempt) |
+| Pass score | [Quiz](#quiz) |
+| Question | [Question](#question) |
+| Question explanation | [Question](#question) |
+| Question list | [Quiz](#quiz) |
+| Quiz | [Quiz](#quiz) |
+| Quiz maker | [Roles](#roles) |
+| Quiz taker | [Roles](#roles) |
+| Random question count | [Quiz](#quiz) |
+| Robin AI | [AI assistance](#ai-assistance-robin-ai) |
+| Schedule | [Quiz](#quiz) |
+| Single-choice | [Question](#question) |
+| Skip | [Attempt](#taking-a-quiz-attempt) |
+| Tags | [Question](#question) |
+| Time limit | [Quiz](#quiz) |
+| Timeout | [Attempt](#taking-a-quiz-attempt) |
+| Tolerance | [Question](#question) |
+| Workspace | [Workspace](#workspace) |
